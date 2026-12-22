@@ -1,0 +1,6 @@
+.venv/
+.idea/
+__pycache__/
+*.py[cod]
+/数据挖掘实验（可运行源码）.zip
+/数据挖掘实验（离线查看）.html

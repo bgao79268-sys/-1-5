@@ -1,0 +1,7 @@
+.input-panel{padding:18px 20px;margin-bottom:18px}
+.input-head,.edit-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.input-head{justify-content:space-between}
+#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}
+#fields label{display:grid;align-content:start;gap:6px;color:#514660;font-size:13px}
+#fields textarea{width:100%;resize:vertical;min-height:36px;border:1px solid #d8cfdf;border-radius:7px;padding:8px 10px;background:#fbfaff;color:#362949;font:13px/1.45 Consolas,"Microsoft YaHei",monospace}
+#edit-note{font-size:13px;color:#735395}.codepanel{margin:0 clamp(20px,3.4vw,62px) 35px}
+.intro #run{display:none}.input-panel button:disabled{opacity:.55;cursor:wait}

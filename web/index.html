@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#241b38">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <title>数据挖掘实验室</title>
+  <script defer src="/lab.js"></script>
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>数据挖掘实验室</div>
+    <div class="rail-label">实验目录</div>
+    <nav id="nav" aria-label="实验目录"></nav>
+    <div class="rail-foot"><span class="dot"></span>本地 Python 环境</div>
+  </aside>
+  <main>
+    <header class="top"><span class="workspace">实验工作台</span><span class="slash">/</span><span id="crumb"></span></header>
+    <div class="page">
+      <section class="intro">
+        <div><div class="algorithm" id="algorithm"></div><h1 id="title"></h1><p id="summary"></p></div>
+        <button class="run" id="run" type="button"><span aria-hidden="true">▷</span> <span id="runlabel">运行实验</span></button>
+      </section>
+      <div class="layout">
+        <section class="card plot">
+          <header class="panel-head"><h2 id="chartname"></h2><a id="download" class="download" hidden>↓ 下载 PNG</a></header>
+          <div class="plotbody" id="plotbody" aria-busy="true">
+            <div id="status" role="status"></div>
+            <img id="chart" hidden>
+          </div>
+          <div class="caption" id="caption"></div>
+        </section>
+        <aside class="details">
+          <section class="metrics"><h2>本次结果</h2><dl id="metrics"></dl></section>
+          <section class="card source"><h2>实验脚本</h2><code id="scriptname"></code><p>在 PyCharm 修改示例数据后，点击“重新运行”即可更新图表。</p></section>
+        </aside>
+      </div>
+      <details class="card console"><summary><span class="prompt" aria-hidden="true">›_</span>运行输出</summary><pre id="output"></pre></details>
+    </div>
+  </main>
+</body>
+</html>
