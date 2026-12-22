@@ -100,7 +100,8 @@ def main():
     page = page.replace('<p>在 PyCharm 修改示例数据后，点击“重新运行”即可更新图表。</p>',
                         '<button type="button" class="download" id="view-code">查看 Python 源码</button>')
     page = page.replace('</main>', '<details id="source-panel" class="card console codepanel">'
-                        '<summary>Python 源码</summary><pre id="python-source"></pre></details></main>')
+                        '<summary>Python 源码与逐行注释</summary><p id="python-summary" class="caption"></p>'
+                        '<pre id="python-source"></pre></details></main>')
     page = page.replace("</body>", f'<script id="portable-content" type="application/json">{data}</script>'
                         f'<script id="worker-code" type="text/plain">{read("portable/worker.js")}</script>'
                         f'<script>{read("portable/check.js")}\n{read("web/lab.js")}</script>'

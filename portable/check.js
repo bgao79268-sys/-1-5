@@ -6,6 +6,13 @@ const portableLab = (() => {
   const labels = {data:"样本数据", types:"属性类型（按列）", x:"序列 X", y:"序列 Y",
     train:"训练样本", labels:"训练标签", test:"测试样本", actual:"测试标签",
     names:"特征名称", points:"样本坐标", k:"中心个数 k"};
+  const sourceSummaries = {
+    exp1_distance:"逐列计算两样本的差异，跳过不可比的属性，再对有效差异取平均。得到的对称矩阵用于画热力图。",
+    exp2_dtw:"每个格子的代价是当前配对的绝对差，加上左、上、左上三个前驱中的最小累计代价。填表后从右下角回溯，再把路径画到代价矩阵上。",
+    exp3_pca:"按列减均值，计算样本协方差矩阵。选方差最大的特征向量作为主轴，再把样本投影到这条轴上。",
+    exp4_cart:"枚举相邻特征值之间的阈值，选择加权基尼不纯度最小的切分。对子节点递归处理，预测时沿分支走到叶子读取类别。",
+    exp5_centers:"两个算法都从样本中选中心，并把点分给最近中心。K-medoids 通过交换减小距离总和，离散 K-center 比较各种组合的最大覆盖距离。"
+  };
   let selected, worker, nextId = 0;
   const pending = new Map();
 
@@ -62,6 +69,7 @@ const portableLab = (() => {
     if (!drafts.has(key)) drafts.set(key, editable(payload.examples[key]));
     present(drafts.get(key));
     byId("python-source").textContent = payload.sources[key];
+    byId("python-summary").textContent = sourceSummaries[key];
     byId("edit-note").textContent = "";
   }
   function busy(isBusy) {
