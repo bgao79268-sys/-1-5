@@ -68,7 +68,14 @@ const portableLab = (() => {
     selected = key;
     if (!drafts.has(key)) drafts.set(key, editable(payload.examples[key]));
     present(drafts.get(key));
-    byId("python-source").textContent = payload.sources[key];
+    // 保留原始换行和空行，行号只由 CSS 显示，不进入复制或运行的源码。
+    const lines = payload.sources[key].split(/(?<=\n)/);
+    byId("python-source").replaceChildren(...lines.map((text, index) => {
+      const line = document.createElement("span");
+      line.dataset.line = String(index + 1).padStart(2, "0");
+      line.textContent = text;
+      return line;
+    }));
     byId("python-summary").textContent = sourceSummaries[key];
     byId("edit-note").textContent = "";
   }

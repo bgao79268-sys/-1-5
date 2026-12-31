@@ -39,6 +39,7 @@ h1{font-size:clamp(30px,3vw,45px);letter-spacing:-.04em;line-height:1.22;margin:
 #fields textarea{width:100%;resize:vertical;min-height:36px;border:1px solid #d8cfdf;border-radius:7px;padding:8px 10px;background:#fbfaff;color:#362949;font:13px/1.45 Consolas,"Microsoft YaHei",monospace}
 #edit-note{font-size:13px;color:#735395}.codepanel{margin:0 clamp(20px,3.4vw,62px) 35px}
 .intro #run{display:none}.input-panel button:disabled{opacity:.55;cursor:wait}
+#python-source > span::before{content:attr(data-line);display:inline-block;width:3ch;margin-right:1.5ch;text-align:right;color:#796b8b;user-select:none}
 </style>
   <title>数据挖掘实验室</title>
   
@@ -214,7 +215,14 @@ self.onmessage = async ({data}) => {
     selected = key;
     if (!drafts.has(key)) drafts.set(key, editable(payload.examples[key]));
     present(drafts.get(key));
-    byId("python-source").textContent = payload.sources[key];
+    // 保留原始换行和空行，行号只由 CSS 显示，不进入复制或运行的源码。
+    const lines = payload.sources[key].split(/(?<=\n)/);
+    byId("python-source").replaceChildren(...lines.map((text, index) => {
+      const line = document.createElement("span");
+      line.dataset.line = String(index + 1).padStart(2, "0");
+      line.textContent = text;
+      return line;
+    }));
     byId("python-summary").textContent = sourceSummaries[key];
     byId("edit-note").textContent = "";
   }
